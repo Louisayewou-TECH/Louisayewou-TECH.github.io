@@ -1,0 +1,98 @@
+/* 1. VARIABLES */
+:root { --fond:#fff; --texte:#17214d; --accent:#ffb000; --accent-texte:#8a5a00; --trait:#d9ddec; }
+@media (prefers-color-scheme: dark) {
+    :root { color-scheme:dark; --fond:#111838; --texte:#eef0fa; --accent-texte:#ffb000; --trait:#333d6b; }
+}
+
+/* 2. BASE */
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--fond); color:var(--texte); font:400 1.125rem/1.6 "Source Sans 3", system-ui, sans-serif; }
+.barre, main, footer { width:min(100% - 2.5rem, 68rem); margin-inline:auto; }
+a { color:inherit; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+
+/* 3. NAVIGATION */
+.barre { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; padding-block:1.25rem; }
+.logo { font-size:1.2rem; font-weight:700; text-decoration:none; }
+.logo span { color:var(--accent-texte); }
+nav { display:flex; flex-wrap:wrap; gap:1.25rem; }
+nav a { text-decoration:none; transition:color .3s; }
+nav a:hover { color:var(--accent-texte); text-decoration:underline; }
+
+/* 4. SECTIONS ET TITRES */
+section { padding-block:3.5rem; border-top:1px solid var(--trait); }
+h1, h2, h3 { font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.15; }
+h1 { font-size:clamp(2.25rem, 5vw, 3.75rem); margin-bottom:1.25rem; }
+h2 { font-size:2rem; margin-bottom:1.5rem; color:var(--accent-texte); }
+
+/* 5. ACCUEIL AVEC PHOTO */
+.accueil-container { display:flex; align-items:center; gap:3rem; }
+.texte-accueil { flex:3; min-width:0; }
+.photo-accueil { flex:2; min-width:0; }
+.photo-accueil img {
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:top;
+    border:4px solid var(--accent);
+    border-radius:1rem;
+}
+
+/* 6. BOUTONS */
+.bouton { display:inline-block; margin-top:1.5rem; padding:.75rem 1.5rem; background:var(--accent); color:#17214d; font-weight:600; text-decoration:none; border-radius:2rem; transition:.3s; }
+.bouton:hover { background:#f4bf5c; transform:translateY(-3px); }
+
+/* 7. CARTES */
+.grille-competences, .grille-projets { display:grid; grid-template-columns:repeat(2, 1fr); gap:1.5rem; }
+.carte-competence, .carte-projet { border:1px solid var(--trait); border-radius:1rem; transition:.3s; }
+.carte-competence:hover, .carte-projet:hover { transform:translateY(-5px); border-color:var(--accent); box-shadow:0 8px 25px rgba(0,0,0,.1); }
+.carte-competence { padding:1.5rem; }
+
+/* 8. PROJETS */
+.carte-projet { display:flex; flex-direction:column; overflow:hidden; }
+.carte-projet img { display:block; width:100%; height:200px; object-fit:cover; background:var(--trait); }
+.contenu-projet { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:.75rem; padding:1.5rem; }
+.statut { padding:.2rem .8rem; background:var(--accent); color:#17214d; border-radius:2rem; font-size:.8rem; font-weight:600; }
+.technologies { display:flex; flex-wrap:wrap; gap:.5rem; }
+.technologies span { padding:.2rem .7rem; background:var(--trait); border-radius:2rem; font-size:.8rem; }
+.lien-projet { margin-top:auto; font-weight:600; text-decoration:none; }
+.lien-projet:hover { color:var(--accent-texte); }
+
+/* 9. PIED DE PAGE */
+footer { padding-block:2rem; border-top:1px solid var(--trait); text-align:center; color:var(--accent-texte); }
+
+/* 10. PETITS ÉCRANS */
+@media (max-width:700px) {
+    .barre { flex-direction:column; align-items:flex-start; }
+    .accueil-container { flex-direction:column; }
+    .texte-accueil, .photo-accueil { flex:none; width:100%; }
+    .photo-accueil { max-width:20rem; }
+    .grille-competences, .grille-projets { grid-template-columns:1fr; }
+}
+
+
+/* Cartes de projets plus petites */
+.grille-projets {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.carte-projet img {
+    height: 130px;
+}
+
+.contenu-projet {
+    padding: 1rem;
+    gap: 0.5rem;
+}
+
+.contenu-projet h3 {
+    font-size: 1.1rem;
+}
+
+.contenu-projet p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
